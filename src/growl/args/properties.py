@@ -197,7 +197,7 @@ class GrowlArgs(attrs.AttrsInstance):
         remaining_args: list[str] = []
         curr_arg = None
         for arg in argv:
-            if arg.startswith("-"):
+            if arg.startswith("--"):
                 arg_name = _flag_to_arg(arg)
                 if arg_name not in option_fields:
                     remaining_args.append(arg)
