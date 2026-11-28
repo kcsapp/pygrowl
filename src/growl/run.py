@@ -44,10 +44,11 @@ def run_compas_binary(
 
     # Prepare the command to run inside the container
     cmd = localized_options.to_argv(remove_defaults=True)
-    logger.info(f"Running command locally: '{' '.join(cmd)}'")
+    logger.info("Running command locally: %s", " ".join(cmd))
 
     # Run the command
-    cp = sp.run(cmd, capture_output=True, check=True)
+    # Suppressing S603 because cmd is constructed from values defined in code and is safe by design
+    cp = sp.run(cmd, capture_output=True, check=True)  # noqa: S603
     return cp.stdout
 
 
@@ -84,7 +85,7 @@ def run_compas_docker(
     try:
         client.images.get(image)
     except ImageNotFound:
-        logger.warning(f"Image {image} not found locally; pulling it from docker hub")
+        logger.warning("Image %s not found locally; pulling it from docker hub", image)
         client.images.pull(image)
 
     # Construct absolute paths for input_dir and logs_dir.
@@ -108,7 +109,7 @@ def run_compas_docker(
 
     # Prepare the command to run inside the container
     cmd = localized_options.to_argv(remove_defaults=True)
-    logger.info(f"Running command in docker: '{' '.join(cmd)}'")
+    logger.info("Running command in docker: %s", " ".join(cmd))
 
     # Run the container
     container: bytes = client.containers.run(

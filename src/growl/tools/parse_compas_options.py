@@ -92,7 +92,7 @@ FLOAT_RE = re.compile(r"^(\d+\.\d+)(?:\s*\\times\s*10\^\{?(\d+)\}?\s*)?")
 # Backtick and non-ASCII quotation-mark characters that occasionally turn up in a
 # scraped default value as stray doc-formatting artifacts (e.g. curly quotes from
 # a smart-quotes pass) rather than being part of the actual value.
-STRAY_QUOTE_CHARS_RE = re.compile("[`‘’“”„‚‹›«»]")
+STRAY_QUOTE_CHARS_RE = re.compile(r"[`‘’“”„‚‹›«»]")  # noqa: RUF001
 
 
 def clean_default_string(value: str) -> str:

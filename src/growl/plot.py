@@ -232,7 +232,7 @@ def plot_hr_diagram(df: pd.DataFrame, events: pd.DataFrame):
     ax.set_xlabel(r"Effective temperature $T_{\rm eff}$ [K]  $\longleftarrow$ hotter")
     ax.set_ylabel(r"Luminosity [L$_\odot$]")
     ax.set_title(
-        "Hertzsprung–Russell diagram: the evolutionary tracks of both stars",
+        "Hertzsprung-Russell diagram: the evolutionary tracks of both stars",
         loc="left",
         fontsize=12,
     )
