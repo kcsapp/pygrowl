@@ -43,10 +43,8 @@ def _flag_to_arg(flag: str) -> str:
 
 def _str_allowed(type_objs: Any) -> bool:
     for type_obj in type_objs:
-        if (
-            type_obj is str
-            or get_origin(type_obj) is Literal
-            and type(next(iter(get_args(type_obj)), None)) is str
+        if type_obj is str or (
+            get_origin(type_obj) is Literal and type(next(iter(get_args(type_obj)), None)) is str
         ):
             return True
 
@@ -135,9 +133,10 @@ def field_value_from_arg(arg: str, field: attrs.Attribute) -> Any:
         if converter:
             try:
                 value = converter.from_arg(arg)
-                return value
             except ValueError:
                 pass
+            else:
+                return value
 
     msg = f"Argument '{arg}' cannot be parsed by converters for field {field}"
     raise TypeError(msg)
@@ -198,7 +197,7 @@ class GrowlArgs(attrs.AttrsInstance):
         remaining_args: list[str] = []
         curr_arg = None
         for arg in argv:
-            if arg.startswith("-"):
+            if arg.startswith("--"):
                 arg_name = _flag_to_arg(arg)
                 if arg_name not in option_fields:
                     remaining_args.append(arg)

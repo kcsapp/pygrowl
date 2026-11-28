@@ -59,10 +59,14 @@ extend-select = [
     "E",
     "EM",
     "F",
+    "G",
     "I",
     "INP",
     "PERF",
     "PTH",
+    "RUF",
+    "S603",
+    "TRY",
 ]
 
 [tool.pyproject-fmt]

@@ -239,7 +239,7 @@ class CompasOptions(GrowlArgs):
         default="ZERO",
     )
     common_envelope_recombination_energy_density: AllowCompasRangeOrSet[float] = GrowlField(
-        description=r"Recombination energy density (erg g−1).",
+        description=r"Recombination energy density (erg g-1).",
         default=15000000000000.0,
     )
     common_envelope_slope_kruckow: AllowCompasSet[str] = GrowlField(
@@ -247,7 +247,7 @@ class CompasOptions(GrowlArgs):
             r"Slope for the Kruckow lambda (see Kruckow et al. 2016 as implemented by Vigna-Gomez "
             r"et al. 2018)."
         ),
-        default="−0.833333",
+        default="-0.833333",
     )
     convective_envelope_mass_threshold: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
@@ -695,7 +695,7 @@ class CompasOptions(GrowlArgs):
     kick_magnitude: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
             r"Value to be used as the (drawn) kick magnitude for a single star when evolving in SSE"
-            r" mode, should the star undergo a supernova event (km s^{−1}). If a value for option "
+            r" mode, should the star undergo a supernova event (km s^{-1}). If a value for option "
             r"--kick-magnitude-random is specified, it will be used in preference to "
             r"--kick-magnitude."
         ),
@@ -705,7 +705,7 @@ class CompasOptions(GrowlArgs):
         description=(
             r"Value to be used as the (drawn) kick magnitude for the primary star of a binary "
             r"system when evolving in BSE mode, should the star undergo a supernova event (km "
-            r"s^{−1}). If a value for option --kick-magnitude-random-1 is specified, it will be "
+            r"s^{-1}). If a value for option --kick-magnitude-random-1 is specified, it will be "
             r"used in preference to --kick-magnitude-1."
         ),
         default=0.0,
@@ -714,7 +714,7 @@ class CompasOptions(GrowlArgs):
         description=(
             r"Value to be used as the (drawn) kick magnitude for the secondary star of a binary "
             r"system when evolving in BSE mode, should the star undergo a supernova event (km "
-            r"s^{−1}). If a value for option --kick-magnitude-random-2 is specified, it will be "
+            r"s^{-1}). If a value for option --kick-magnitude-random-2 is specified, it will be "
             r"used in preference to --kick-magnitude-2."
         ),
         default=0.0,
@@ -737,10 +737,10 @@ class CompasOptions(GrowlArgs):
     )
     kick_magnitude_max: AllowCompasSet[str] = GrowlField(
         description=(
-            r"Maximum drawn kick magnitude (km s^{−1}). Must be > 0 if using "
+            r"Maximum drawn kick magnitude (km s^{-1}). Must be > 0 if using "
             r"--kick-magnitude-distribution = FLAT."
         ),
-        default="−1.0",
+        default="-1.0",
     )
     kick_magnitude_random: AllowCompasSet[float | None] = GrowlField(
         description=(
@@ -774,7 +774,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_magnitude_sigma_ccsn_bh: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
-            r"Sigma for chosen kick magnitude distribution for black holes (km s^{−1}). Ignored if "
+            r"Sigma for chosen kick magnitude distribution for black holes (km s^{-1}). Ignored if "
             r"not needed for the chosen kick magnitude distribution."
         ),
         default=217.0,
@@ -782,7 +782,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_magnitude_sigma_ccsn_ns: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
-            r"Sigma for chosen kick magnitude distribution for neutron stars (km s^{−1}). Ignored "
+            r"Sigma for chosen kick magnitude distribution for neutron stars (km s^{-1}). Ignored "
             r"if not needed for the chosen kick magnitude distribution."
         ),
         default=217.0,
@@ -790,7 +790,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_magnitude_sigma_ecsn: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
-            r"Sigma for chosen kick magnitude distribution for ECSN (km s^{−1}). Ignored if not "
+            r"Sigma for chosen kick magnitude distribution for ECSN (km s^{-1}). Ignored if not "
             r"needed for the chosen kick magnitude distribution."
         ),
         default=30.0,
@@ -798,7 +798,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_magnitude_sigma_ussn: AllowCompasRangeOrSet[float] = GrowlField(
         description=(
-            r"Sigma for chosen kick magnitude distribution for USSN (km s^{−1}). Ignored if not "
+            r"Sigma for chosen kick magnitude distribution for USSN (km s^{-1}). Ignored if not "
             r"needed for the chosen kick magnitude distribution."
         ),
         default=30.0,
@@ -822,7 +822,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_phi_1: AllowCompasSet[str] = GrowlField(
         description=(
-            r"The angle between ’x’ and ’y’, both in the orbital plane of the supernova vector, for"
+            r"The angle between 'x' and 'y', both in the orbital plane of the supernova vector, for"
             r" the primary star of a binary system when evolving in BSE mode, should it undergo a "
             r"supernova event (radians)."
         ),
@@ -830,7 +830,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_phi_2: AllowCompasSet[str] = GrowlField(
         description=(
-            r"The angle between ’x’ and ’y’, both in the orbital plane of the supernova vector, for"
+            r"The angle between 'x' and 'y', both in the orbital plane of the supernova vector, for"
             r" the secondary star of a binary system when evolving in BSE mode, should it undergo a"
             r" supernova event (radians)."
         ),
@@ -842,7 +842,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_theta_1: AllowCompasSet[str] = GrowlField(
         description=(
-            r"The angle between the orbital plane and the ’z’ axis of the supernova vector for the "
+            r"The angle between the orbital plane and the 'z' axis of the supernova vector for the "
             r"primary star of a binary system when evolving in BSE mode, should it undergo a "
             r"supernova event (radians)."
         ),
@@ -850,7 +850,7 @@ class CompasOptions(GrowlArgs):
     )
     kick_theta_2: AllowCompasSet[str] = GrowlField(
         description=(
-            r"The angle between the orbital plane and the ’z’ axis of the supernova vector for the "
+            r"The angle between the orbital plane and the 'z' axis of the supernova vector for the "
             r"secondary star of a binary system when evolving in BSE mode, should it undergo a "
             r"supernova event (radians)."
         ),
@@ -1389,7 +1389,7 @@ class CompasOptions(GrowlArgs):
         flag="--PPI-upper-limit",
     )
     print_bool_as_string: bool = GrowlField(
-        description=r"Print boolean properties as ’TRUE’ or ’FALSE’.",
+        description=r"Print boolean properties as 'TRUE' or 'FALSE'.",
         default=False,
     )
     pulsar_birth_magnetic_field_distribution: AllowCompasSet[
